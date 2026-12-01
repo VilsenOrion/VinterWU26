@@ -1,17 +1,94 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="noteDESC">
+  <title>Bassquake – Hem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
-  <title>Document</title>
 </head>
+
 <body>
-  <div id="wrapper">
-    <header>fsdf</header>
-    <nav>fgsdhfjgsfjh</nav>
-    <main>Hejdå</main>
-    <footer>gtabebdabdewd 9</footer>
-  </div>
+  <a class="skip-link" href="#main">Hoppa till innehållet</a>
+
+  <header class="hero-head">
+    <a class="brand-tile" href="index.html">
+      <img src= noteLOGGA width="300" height="300" alt="logga">
+    </a>
+    <h1 class="wordmark">
+      <a href="index.html">
+        <span class="wordmark__bass">BASS</span>
+        <span class="wordmark__quake">QUAKE</span>
+        <span class="wordmark__tagline">MUSIC FESTIVAL</span>
+      </a>
+    </h1>
+  
+  </header>
+
+  <nav class="main-nav" aria-label="Huvudmeny">
+    <ul class="main-nav__list">
+      <li class="main-nav__item"><a class="nav-button nav-button--program" href="program.html">Program sida <span aria-hidden="true">↗</span></a></li>
+      <li class="main-nav__item"><a class="nav-button nav-button--artists" href="artists.html">Artist sida <span aria-hidden="true">↗</span></a></li>
+      <li class="main-nav__item main-nav__item--end"><a class="nav-link" href="index.html" aria-current="page">Hem</a></li>
+      <li class="main-nav__item main-nav__item--end"><a class="nav-link" href="festival.html">Om festivalen</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <section class="cards" aria-labelledby="cards-title">
+      <h2 class="visually-hidden" id="cards-title">Utvalda artister</h2>
+        <article class="artist-card">
+          <p class="artist-card__label">noteArtist 1 <span>01</span></p>
+          <a class="artist-card__image" href="artists.html">
+            <img src= noteARTIST width="540" height="500" alt="Nova Pulse – artistbild">
+          </a>
+          <div class="artist-card__body">
+            <h3 class="artist-card__name">Nova Pulse</h3>
+            <p class="artist-card__text">noteBESKRIVNING</p>
+            <a class="read-more" href="artists.html">LÄS OM ARTISTEN <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="artist-card">
+          <p class="artist-card__label">noteArtist 2 <span>02</span></p>
+          <a class="artist-card__image" href="artists.html">
+            <img src= noteARTIST width="540" height="500" alt="Kairo – artistbild">
+          </a>
+          <div class="artist-card__body">
+            <h3 class="artist-card__name">Kairo</h3>
+            <p class="artist-card__text">noteBESKRIVNING</p>
+            <a class="read-more" href="artists.html">LÄS OM ARTISTEN <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="artist-card">
+          <p class="artist-card__label">noteArtist 3 <span>03</span></p>
+          <a class="artist-card__image" href="artists.html">
+            <img src=noteARTIST width="540" height="500" alt="Mira Vex –  artistbild">
+          </a>
+          <div class="artist-card__body">
+            <h3 class="artist-card__name">Mira Vex</h3>
+            <p class="artist-card__text">noteBESKRIVNING</p>
+            <a class="read-more" href="artists.html">LÄS OM ARTISTEN <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+    </section>
+
+    <section class="welcome" aria-labelledby="welcome-title">
+      <p class="eyebrow">18–20 juni / 2027</p>
+      <h2 class="welcome__title" id="welcome-title">Tre dagar. Tre scener. <em>En vibration.</em></h2>
+      <p class="welcome__text">noteTEXT</p>
+      <a class="cta" href="program.html">UPPTÄCK PROGRAMMET <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <a class="footer-logo" href="index.html">BASSQUAKE</a>
+    <p> MUSIKFESTIVAL · 2027</p>
+    <a href="festival.html">OM BASSQUAKE <span aria-hidden="true">↗</span></a>
+  </footer>
 </body>
 </html>

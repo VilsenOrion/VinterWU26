@@ -1,1 +1,485 @@
-/* Här skrivs all din CSS */
+:root {
+    
+    --bg: #101020;
+    --panel: #1b1b32;
+    --panel-dark: #19192d;
+    --ink: #f7f5ff;
+    --muted: #b9b6cb;
+    --teal: rgba(35, 205, 185, 1); 
+    --pink: #ff4d9d;
+    --lime: #d9ff55;
+    --purple: #8e7bff;
+    --line: rgba(247, 245, 255, 0.25);
+
+    
+    --font-display: "Anton", Impact, sans-serif;
+    --font-mono: "DM Mono", monospace;
+    --font-body: "Manrope", Arial, sans-serif;
+
+    
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+
+    
+    --page-gutter: 4.5%;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.5;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--lime);
+    outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 400;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+em {
+    font-style: normal;
+}
+
+.eyebrow {
+    margin: 0 0 0.5rem;
+    color: var(--teal);
+    font: var(--text-xs) var(--font-mono);
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.skip-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    padding: 0.8rem 1rem;
+    background: var(--lime);
+    color: var(--bg);
+    font: var(--text-sm) var(--font-mono);
+    transform: translateY(-150%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+}
+
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem var(--page-gutter);
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font: var(--text-xs) var(--font-mono);
+    letter-spacing: 0.06em;
+}
+
+footer p {
+    margin: 0;
+}
+
+.footer-logo {
+    color: var(--ink);
+    font: 1.25rem var(--font-display);
+}
+
+.footer-logo span {
+    color: var(--pink);
+}
+
+.hero-head {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+    gap: 2.2%;
+    min-height: 290px;
+    padding: 2.2rem var(--page-gutter) 1.8rem;
+    border-bottom: 1px solid var(--line);
+    background-color: var(--panel);
+    background-image:
+        linear-gradient(rgba(16, 16, 32, 0.55), rgba(16, 16, 32, 0.55)),
+        url("noteBACKGROUND");
+    background-size: cover;
+    background-position: center;
+}
+
+.brand-tile,
+.backdrop-tile {
+    position: relative;
+    z-index: 1;
+    display: block;
+    min-height: 230px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+}
+
+.brand-tile img,
+.backdrop-tile img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.wordmark {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 11.8vw, 10rem);
+    line-height: 0.76;
+    letter-spacing: -0.04em;
+    text-align: center;
+}
+
+.wordmark a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.wordmark__quake {
+    color: var(--teal);
+}
+
+.wordmark__tagline {
+    margin-top: 1.25rem;
+    color: var(--pink);
+    font: var(--text-xs) / 1 var(--font-mono);
+    letter-spacing: 0.25em;
+}
+
+.main-nav {
+    padding: 1rem var(--page-gutter);
+    border-bottom: 1px solid var(--line);
+}
+
+.main-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.main-nav__item--end {
+    margin-left: auto;
+}
+
+.main-nav__item--end ~ .main-nav__item--end {
+    margin-left: 0;
+}
+
+.nav-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.8rem;
+    min-width: 160px;
+    padding: 0.8rem 1rem;
+    color: var(--bg);
+    font: var(--text-sm) var(--font-mono);
+    transition: filter 0.2s;
+}
+
+.nav-button--program {
+    background: var(--purple);
+}
+
+.nav-button--artists {
+    background: var(--lime);
+}
+
+.nav-button:hover {
+    filter: brightness(1.12);
+}
+
+.nav-link {
+    color: var(--muted);
+    font: var(--text-xs) var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+    color: var(--teal);
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: clamp(1rem, 2.2vw, 1.6rem);
+    padding: 2.4rem var(--page-gutter) 3.2rem;
+}
+
+.artist-card {
+    display: flex;
+    flex: 1 1 220px;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--line);
+    background: var(--panel);
+}
+
+.artist-card__label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.75rem 0.9rem;
+    background: var(--teal);
+    color: var(--bg);
+    font: 1.05rem var(--font-display);
+    text-transform: uppercase;
+}
+
+.artist-card__label span {
+    font: var(--text-xs) var(--font-mono);
+}
+
+.artist-card__image {
+    display: block;
+    overflow: hidden;
+}
+
+.artist-card__image img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.08 / 1;
+    object-fit: cover;
+}
+
+.artist-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+}
+
+.artist-card__name {
+    margin: 0 0 0.45rem;
+    color: var(--teal);
+    font: 1.4rem var(--font-display);
+    text-transform: uppercase;
+}
+
+.artist-card__text {
+    margin: 0 0 1.2rem;
+    color: var(--muted);
+    font-size: var(--text-sm);
+}
+
+.read-more {
+    width: 100%;
+    margin-top: auto;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--line);
+    color: var(--pink);
+    font: var(--text-xs) var(--font-mono);
+    letter-spacing: 0.04em;
+}
+
+.read-more:hover {
+    color: var(--lime);
+}
+
+.welcome {
+    display: grid;
+    grid-template-columns: auto minmax(260px, 1fr) minmax(0, 38ch) auto;
+    align-items: center;
+    gap: 2rem;
+    padding: 2.6rem var(--page-gutter);
+    border-top: 1px solid var(--line);
+    background: var(--panel-dark);
+}
+
+.welcome .eyebrow,
+.welcome__text {
+    margin: 0;
+}
+
+.welcome__title {
+    margin: 0;
+    font: clamp(1.7rem, 4vw, 3rem) / 1 var(--font-display);
+}
+
+.welcome__title em {
+    color: var(--teal);
+}
+
+.welcome__text {
+    color: var(--muted);
+}
+
+.cta {
+    display: inline-block;
+    padding: 0.85rem 1rem;
+    background: var(--teal);
+    color: var(--bg);
+    font: var(--text-xs) var(--font-mono);
+    transition: background-color 0.2s;
+}
+
+.cta:hover {
+    background: var(--lime);
+}
+
+@media (max-width: 900px) {
+    .welcome {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.8rem;
+        padding: 2rem 4%;
+    }
+
+    .welcome .cta {
+        justify-self: start;
+    }
+}
+
+@media (max-width: 720px) {
+    :root {
+        --page-gutter: 4%;
+    }
+
+    .hero-head {
+        gap: 2%;
+        min-height: 170px;
+        padding: 1rem 4%;
+    }
+
+    .brand-tile,
+    .backdrop-tile {
+        min-height: 125px;
+    }
+
+    .wordmark {
+        font-size: clamp(2.5rem, 10vw, 5rem);
+    }
+
+    .wordmark__tagline {
+        margin-top: 0.8rem;
+        font-size: 0.6rem;
+    }
+
+    .main-nav__list {
+        gap: 0.5rem;
+    }
+
+    .main-nav__item {
+        flex: 1;
+    }
+
+    .main-nav__item--end {
+        flex: 0 0 auto;
+        margin-left: 0;
+    }
+
+    .nav-button {
+        width: 100%;
+        gap: 0.6rem;
+        min-width: 0;
+        padding: 0.7rem 0.6rem;
+        font-size: var(--text-xs);
+    }
+
+    .cards {
+        padding: 1.5rem 4% 2.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-head {
+        min-height: 130px;
+    }
+
+    .brand-tile,
+    .backdrop-tile {
+        min-height: 95px;
+    }
+
+    .wordmark {
+        font-size: 2.5rem;
+    }
+
+    .wordmark__tagline {
+        letter-spacing: 0.12em;
+    }
+
+    .cards {
+        flex-direction: column;
+    }
+
+    .artist-card {
+        flex: 0 0 auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        scroll-behavior: auto;
+        transition: none;
+    }
+}

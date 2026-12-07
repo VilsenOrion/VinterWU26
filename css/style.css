@@ -387,6 +387,126 @@ footer p {
     background: var(--lime);
 }
 
+.schedule-area {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2.5rem var(--page-gutter) 4rem;
+}
+
+.day-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin-bottom: 1.5rem;
+}
+
+.day-tab {
+    padding: 0.9rem 0.5rem;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--muted);
+    font: var(--text-xs) var(--font-mono);
+    cursor: pointer;
+}
+
+.day-tab:hover,
+.day-tab.active {
+    border-color: var(--teal);
+    background: var(--teal);
+    color: var(--bg);
+}
+
+.schedule[hidden] {
+    display: none;
+}
+
+.schedule__title {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    margin: 0;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--teal);
+    color: var(--teal);
+    font: 1.4rem var(--font-display);
+}
+
+.schedule__title span {
+    color: var(--muted);
+    font: var(--text-xs) var(--font-mono);
+}
+
+.stage__title {
+    margin: 1.8rem 0 0;
+    padding-left: 0.8rem;
+    color: var(--lime);
+    font: var(--text-sm) var(--font-mono);
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.set {
+    display: grid;
+    grid-template-columns: 75px 1fr auto;
+    align-items: center;
+    gap: 0.4rem 1rem;
+    padding: 1.2rem 0.8rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.set time {
+    color: var(--teal);
+    font: 1rem var(--font-mono);
+}
+
+.set__artist {
+    font: 1.3rem var(--font-display);
+}
+
+.set__genre {
+    color: var(--muted);
+    font: var(--text-xs) var(--font-mono);
+}
+
+.set--featured {
+    border-left: 4px solid var(--pink);
+    background: rgba(255, 77, 157, 0.1);
+}
+
+.set--featured .set__artist {
+    color: var(--pink);
+}
+
+.fineprint {
+    margin: 1.5rem 0 0;
+    color: var(--muted);
+    font-size: var(--text-sm);
+}
+
+@media (max-width: 720px) {
+    .schedule-area {
+        padding: 1.5rem 4% 3rem;
+    }
+
+    .day-tabs {
+        gap: 0.35rem;
+    }
+
+    .set {
+        grid-template-columns: 55px 1fr;
+    }
+
+    .set__artist {
+        font-size: 1.1rem;
+    }
+
+    .set__genre {
+        grid-column: 2;
+    }
+}
+
 @media (max-width: 900px) {
     .welcome {
         grid-template-columns: minmax(0, 1fr);

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Festivalens program fördelat på tre scener: Main Stage, Volt Stage och Afterglow.">
+  <title>Program – Bassquake</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/program.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Hoppa till innehållet</a>
+
+  <header class="sub-head">
+    <a class="mini-mark" href="index.html" aria-label="Bassquake – startsida">BQ</a>
+    <a class="sub-wordmark" href="index.html">BASS<span>QUAKE</span></a>
+    <span class="sub-tag">SCHEDULE / 2027</span>
+  </header>
+
+  <nav class="main-nav" aria-label="Huvudmeny">
+    <ul class="main-nav__list">
+      <li class="main-nav__item"><a class="nav-button nav-button--program" href="program.html" aria-current="page">Program sida <span aria-hidden="true">↗</span></a></li>
+      <li class="main-nav__item"><a class="nav-button nav-button--artists" href="artists.html">Artist sida <span aria-hidden="true">↗</span></a></li>
+      <li class="main-nav__item main-nav__item--end"><a class="nav-link" href="index.html">Hem</a></li>
+      <li class="main-nav__item main-nav__item--end"><a class="nav-link" href="festival.html">Om festivalen</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <section class="page-title">
+      <p class="eyebrow">18–20 juni / 2027</p>
+      <h1>HITTA DIN <em>FREKVENS</em></h1>
+      <p class="page-title__lead">Välj dag för att se programmet uppdelat på scener.</p>
+    </section>
+
+    <div class="schedule-area">
+      <div class="day-tabs" role="group" aria-label="Välj dag">
+        <button type="button" class="day-tab active" aria-pressed="true" aria-controls="schedule-fri" data-day="fri">FREDAG 18</button>
+        <button type="button" class="day-tab" aria-pressed="false" aria-controls="schedule-sat" data-day="sat">LÖRDAG 19</button>
+        <button type="button" class="day-tab" aria-pressed="false" aria-controls="schedule-sun" data-day="sun">SÖNDAG 20</button>
+      </div>
+
+      <section class="schedule" id="schedule-fri" data-schedule="fri" aria-labelledby="title-fri">
+        <h2 class="schedule__title" id="title-fri">FREDAG <span>OPENING NIGHT</span></h2>
+        <div class="stage">
+          <h3 class="stage__title">MAIN STAGE</h3>
+          <ul>
+            <li class="set">
+              <time datetime="19:30">19:30</time>
+              <strong class="set__artist">Dune Signal</strong>
+              <span class="set__genre">TECHNO</span>
+            </li>
+            <li class="set set--featured">
+              <time datetime="21:30">21:30</time>
+              <strong class="set__artist">Nova Pulse</strong>
+              <span class="set__genre">MELODIC TECHNO</span>
+            </li>
+          </ul>
+        </div>
+        <div class="stage">
+          <h3 class="stage__title">VOLT STAGE</h3>
+          <ul>
+            <li class="set">
+              <time datetime="17:00">17:00</time>
+              <strong class="set__artist">Static Bloom</strong>
+              <span class="set__genre">ELECTRO</span>
+            </li>
+            <li class="set">
+              <time datetime="20:00">20:00</time>
+              <strong class="set__artist">Wire Saints</strong>
+              <span class="set__genre">ELECTRO</span>
+            </li>
+          </ul>
+        </div>
+        <div class="stage">
+          <h3 class="stage__title">AFTERGLOW</h3>
+          <ul>
+            <li class="set">
+              <time datetime="19:00">19:00</time>
+              <strong class="set__artist">Neon Fields</strong>
+              <span class="set__genre">HOUSE</span>
+            </li>
+            <li class="set">
+              <time datetime="22:30">22:30</time>
+              <strong class="set__artist">Lumen Drift</strong>
+              <span class="set__genre">DEEP HOUSE</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="schedule" id="schedule-sat" data-schedule="sat" aria-labelledby="title-sat" hidden>
+        <h2 class="schedule__title" id="title-sat">LÖRDAG <span>FULL POWER</span></h2>
+        <div class="stage">
+          <h3 class="stage__title">MAIN STAGE</h3>
+          <ul>
+            <li class="set">
+              <time datetime="20:00">20:00</time>
+              <strong class="set__artist">Halo Static</strong>
+              <span class="set__genre">RAVE</span>
+            </li>
+            <li class="set set--featured">
+              <time datetime="22:15">22:15</time>
+              <strong class="set__artist">Chrome Angel</strong>
+              <span class="set__genre">RAVE</span>
+            </li>
+          </ul>
+        </div>
+        <div class="stage">
+          <h3 class="stage__title">VOLT STAGE</h3>
+          <ul>
+            <li class="set">
+              <time datetime="17:30">17:30</time>
+              <strong class="set__artist">Pixel Rain</strong>
+              <span class="set__genre">ELECTRO</span>
+            </li>
+            <li class="set">
+              <time datetime="19:15">19:15</time>
+              <strong class="set__artist">Kairo</strong>
+              <span class="set__genre">ELECTRO</span>
+            </li>
+          </ul>
+        </div>
+        <div class="stage">
+          <h3 class="stage__title">AFTERGLOW</h3>
+          <ul>
+            <li class="set">
+              <time datetime="16:30">16:30</time>
+              <strong class="set__artist">Soft Circuit</strong>
+              <span class="set__genre">AMBIENT</span>
+            </li>
+            <li class="set">
+              <time datetime="21:00">21:00</time>
+              <strong class="set__artist">Moon Valve</strong>
+              <span class="set__genre">DOWNTEMPO</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="schedule" id="schedule-sun" data-schedule="sun" aria-labelledby="title-sun" hidden>
+        <h2 class="schedule__title" id="title-sun">SÖNDAG <span>AFTERGLOW</span></h2>
+        <div class="stage">
+          <h3 class="stage__title">MAIN STAGE</h3>
+          <ul>
+            <li class="set">
+              <time datetime="18:30">18:30</time>
+              <strong class="set__artist">Gravel Choir</strong>
+              <span class="set__genre">TECHNO</span>
+            </li>
+            <li class="set set--featured">
+              <time datetime="20:45">20:45</time>
+              <strong class="set__artist">Last Frequency</strong>
+              <span class="set__genre">TECHNO</span>
+            </li>
+          </ul>
+        </div>
+        <div class="stage">
+          <h3 class="stage__title">VOLT STAGE</h3>
+          <ul>
+            <li class="set">
+              <time datetime="15:00">15:00</time>
+              <strong class="set__artist">Tape Ghost</strong>
+              <span class="set__genre">ELECTRO</span>
+            </li>
+            <li class="set">
+              <time datetime="19:30">19:30</time>
+              <strong class="set__artist">Voltage Kid</strong>
+              <span class="set__genre">BREAKBEAT</span>
+            </li>
+          </ul>
+        </div>
+        <div class="stage">
+          <h3 class="stage__title">AFTERGLOW</h3>
+          <ul>
+            <li class="set">
+              <time datetime="15:30">15:30</time>
+              <strong class="set__artist">Cloud Service</strong>
+              <span class="set__genre">DOWNTEMPO</span>
+            </li>
+            <li class="set">
+              <time datetime="18:00">18:00</time>
+              <strong class="set__artist">Mira Vex</strong>
+              <span class="set__genre">BREAKBEAT</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="fineprint">Program och tider.</p>
+    </div>
+  </main>
+
+  <footer>
+    <a class="footer-logo" href="index.html">BASSQUAKE</a>
+    <p>MUSIKFESTIVAL · 2027</p>
+    <a href="artists.html">ARTISTER <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>

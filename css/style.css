@@ -1,29 +1,43 @@
+/* 
+     1. BASE
+     2. MAIN
+     3. HELP
+     4. SIDESTRUKTUR
+     5. KOMP
+     6. RESPONS
+     7. REDUCED RÖRSELSE
+*/
+
+
+/* 1. BASE */
 :root {
-    
+    /* Färger */
     --bg: #101020;
     --panel: #1b1b32;
     --panel-dark: #19192d;
     --ink: #f7f5ff;
     --muted: #b9b6cb;
-    --teal: rgba(35, 205, 185, 1); 
+    --teal: rgba(35, 205, 185, 1); /* M */
     --pink: #ff4d9d;
     --lime: #d9ff55;
     --purple: #8e7bff;
     --line: rgba(247, 245, 255, 0.25);
 
-    
+    /* Font */
     --font-display: "Anton", Impact, sans-serif;
     --font-mono: "DM Mono", monospace;
     --font-body: "Manrope", Arial, sans-serif;
 
-    
+    /* Size */
     --text-xs: 0.75rem;
     --text-sm: 0.875rem;
 
-    
+    /* Sidmarginal*/
     --page-gutter: 4.5%;
 }
 
+
+/* 2. MAIN */
 * {
     box-sizing: border-box;
 }
@@ -71,6 +85,8 @@ em {
     text-transform: uppercase;
 }
 
+
+/* 3. HELP */
 .visually-hidden {
     position: absolute;
     width: 1px;
@@ -98,11 +114,14 @@ em {
     transform: translateY(0);
 }
 
+/* Bilder fyller Space utan att dö */
 img {
     display: block;
     max-width: 100%;
 }
 
+
+/* 4. SIDESTRUKTUR */
 body {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -143,6 +162,8 @@ footer p {
     color: var(--pink);
 }
 
+
+/* 5. KOMP */
 .hero-head {
     position: relative;
     isolation: isolate;
@@ -209,6 +230,41 @@ footer p {
     letter-spacing: 0.25em;
 }
 
+/*  Sub-header */
+.sub-head {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem var(--page-gutter);
+    border-bottom: 1px solid var(--line);
+}
+
+.mini-mark {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    background: var(--pink);
+    color: var(--bg);
+    font: 1.8rem var(--font-display);
+}
+
+.sub-wordmark {
+    font: 2rem var(--font-display);
+}
+
+.sub-wordmark span {
+    margin-left: 0.3rem;
+    color: var(--teal);
+}
+
+.sub-tag {
+    margin-left: auto;
+    color: var(--muted);
+    font: var(--text-xs) var(--font-mono);
+}
+
+/*  Mainnavigation */
 .main-nav {
     padding: 1rem var(--page-gutter);
     border-bottom: 1px solid var(--line);
@@ -253,6 +309,10 @@ footer p {
     filter: brightness(1.12);
 }
 
+.nav-button[aria-current="page"] {
+    box-shadow: inset 0 -4px 0 var(--bg);
+}
+
 .nav-link {
     color: var(--muted);
     font: var(--text-xs) var(--font-mono);
@@ -265,6 +325,7 @@ footer p {
     color: var(--teal);
 }
 
+/*  Artistkort INDEXpage */
 .cards {
     display: flex;
     flex-wrap: wrap;
@@ -346,6 +407,7 @@ footer p {
     color: var(--lime);
 }
 
+/* welcomeyta */
 .welcome {
     display: grid;
     grid-template-columns: auto minmax(260px, 1fr) minmax(0, 38ch) auto;
@@ -366,7 +428,9 @@ footer p {
     font: clamp(1.7rem, 4vw, 3rem) / 1 var(--font-display);
 }
 
-.welcome__title em {
+.welcome__title em,
+.page-title h1 em,
+.festival-info h2 em {
     color: var(--teal);
 }
 
@@ -387,6 +451,89 @@ footer p {
     background: var(--lime);
 }
 
+/*  Sidtitle undersidor  */
+.page-title {
+    padding: 2.5rem var(--page-gutter) 2rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.page-title h1 {
+    margin: 2rem 0 0.6rem;
+    padding-top: 0.12em; 
+    font: clamp(3rem, 8vw, 7rem) / 1.05 var(--font-display);
+}
+
+.page-title__lead {
+    margin: 0;
+    color: var(--muted);
+}
+
+/*  Artistpage */
+.artist-list {
+    display: grid;
+    gap: 1.4rem;
+    padding: 2rem var(--page-gutter) 4rem;
+}
+
+.artist-detail {
+    display: grid;
+    grid-template-columns: minmax(220px, 2fr) 3fr;
+    border: 1px solid var(--line);
+    background: var(--panel);
+}
+
+.artist-detail__image {
+    position: relative;
+    min-height: 270px;
+    overflow: hidden;
+}
+
+.artist-detail__image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.artist-detail__image--pink {
+    background: var(--pink);
+}
+
+.artist-detail__image--lime {
+    background: var(--lime);
+}
+
+.artist-detail__image--violet {
+    background: var(--purple);
+}
+
+.artist-detail__text {
+    padding: clamp(1.2rem, 4vw, 3rem);
+}
+
+.artist-detail__name {
+    margin: 0.7rem 0;
+    color: var(--teal);
+    font: clamp(2.4rem, 5vw, 4.5rem) / 0.9 var(--font-display);
+}
+
+.artist-detail__bio {
+    max-width: 55ch;
+    margin: 0 0 1rem;
+    color: var(--muted);
+}
+
+.artist-detail__stage {
+    display: inline-block;
+    margin: 0;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--pink);
+    color: var(--pink);
+    font: var(--text-xs) var(--font-mono);
+}
+
+/* Programpage */
 .schedule-area {
     width: 100%;
     max-width: 1000px;
@@ -485,28 +632,86 @@ footer p {
     font-size: var(--text-sm);
 }
 
-@media (max-width: 720px) {
-    .schedule-area {
-        padding: 1.5rem 4% 3rem;
-    }
-
-    .day-tabs {
-        gap: 0.35rem;
-    }
-
-    .set {
-        grid-template-columns: 55px 1fr;
-    }
-
-    .set__artist {
-        font-size: 1.1rem;
-    }
-
-    .set__genre {
-        grid-column: 2;
-    }
+/* Festivalpage*/
+.festival-info {
+    display: grid;
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    align-items: center;
+    gap: clamp(2rem, 7vw, 6rem);
+    padding: 3rem var(--page-gutter) 4rem;
 }
 
+.festival-poster {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 410px;
+    padding: 1.3rem;
+    background: var(--pink);
+    color: var(--bg);
+    transform: rotate(-2deg);
+}
+
+.festival-poster__small {
+    margin: 0;
+    font: var(--text-xs) var(--font-mono);
+    letter-spacing: 0.1em;
+}
+
+.festival-poster__title {
+    margin: 0;
+    font: clamp(3.7rem, 8vw, 7rem) / 0.8 var(--font-display);
+    letter-spacing: -0.05em;
+}
+
+.festival-poster__title span {
+    display: block;
+}
+
+.festival-poster__title em {
+    color: var(--lime);
+}
+
+.festival-info h2 {
+    margin: 0.7rem 0;
+    font: clamp(2.3rem, 5vw, 4.5rem) / 0.95 var(--font-display);
+}
+
+.festival-info h2 em {
+    display: block;
+}
+
+.festival-info__text {
+    max-width: 58ch;
+    color: var(--muted);
+}
+
+.stats {
+    display: flex;
+    gap: 2rem;
+    margin: 1.5rem 0;
+}
+
+.stats li {
+    display: flex;
+    flex-direction: column;
+    min-width: 70px;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--teal);
+}
+
+.stats__number {
+    color: var(--teal);
+    font: 2.2rem var(--font-display);
+}
+
+.stats__label {
+    color: var(--muted);
+    font: var(--text-xs) var(--font-mono);
+}
+
+
+/* 6. RESPONS */
 @media (max-width: 900px) {
     .welcome {
         grid-template-columns: minmax(0, 1fr);
@@ -558,7 +763,6 @@ footer p {
     }
 
     .nav-button {
-        width: 100%;
         gap: 0.6rem;
         min-width: 0;
         padding: 0.7rem 0.6rem;
@@ -567,6 +771,70 @@ footer p {
 
     .cards {
         padding: 1.5rem 4% 2.5rem;
+    }
+
+    .sub-head {
+        gap: 0.8rem;
+    }
+
+    .sub-wordmark {
+        font-size: 1.5rem;
+    }
+
+    .page-title {
+        padding: 2rem 4% 1.5rem;
+    }
+
+    .artist-list {
+        padding: 1.5rem 4% 3rem;
+    }
+
+    .artist-detail {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .artist-detail__image {
+        min-height: 220px;
+    }
+
+    .artist-detail__text {
+        padding: 1.3rem;
+    }
+
+    .schedule-area {
+        padding: 1.5rem 4% 3rem;
+    }
+
+    .day-tabs {
+        gap: 0.35rem;
+    }
+
+    .set {
+        grid-template-columns: 55px 1fr;
+    }
+
+    .set__artist {
+        font-size: 1.1rem;
+    }
+
+    .set__genre {
+        grid-column: 2;
+    }
+
+    .festival-info {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 2rem 4% 3rem;
+    }
+
+    .festival-poster {
+        width: 100%;
+        max-width: 460px;
+        min-height: 340px;
+        margin: auto;
+    }
+
+    .stats {
+        gap: 1.3rem;
     }
 }
 
@@ -595,8 +863,19 @@ footer p {
     .artist-card {
         flex: 0 0 auto;
     }
+
+    .sub-wordmark {
+        font-size: 1.2rem;
+    }
+
+    .sub-tag {
+        max-width: 90px;
+        text-align: right;
+    }
 }
 
+
+/* 7. REDUCED RÖRSELSE */
 @media (prefers-reduced-motion: reduce) {
     * {
         scroll-behavior: auto;

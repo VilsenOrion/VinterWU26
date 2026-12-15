@@ -176,7 +176,7 @@ footer p {
     background-color: var(--panel);
     background-image:
         linear-gradient(rgba(16, 16, 32, 0.55), rgba(16, 16, 32, 0.55)),
-        url("noteBACKGROUND");
+        url("../img/blue.jpg");
     background-size: cover;
     background-position: center;
 }

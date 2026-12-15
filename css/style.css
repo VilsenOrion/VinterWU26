@@ -6,6 +6,7 @@
      5. KOMP
      6. RESPONS
      7. REDUCED RÖRSELSE
+     8. FLEX
 */
 
 
@@ -188,7 +189,6 @@ footer p {
     display: block;
     min-height: 230px;
     overflow: hidden;
-    border: 1px solid var(--line);
 }
 
 .brand-tile img,
@@ -197,7 +197,7 @@ footer p {
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit:contain
 }
 
 .wordmark {
@@ -880,5 +880,73 @@ footer p {
     * {
         scroll-behavior: auto;
         transition: none;
+    }
+}
+
+
+/* 8. FLEX I GRID – */
+.artist-list--flex-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr));
+    align-items: stretch;
+    gap: clamp(1rem, 2.2vw, 1.6rem);
+}
+
+.artist-list--flex-grid .artist-detail {
+    display: flex;
+    flex-direction: row;
+    min-width: 0;
+    height: 100%;
+}
+
+.artist-list--flex-grid .artist-detail__image {
+    position: relative;
+    flex: 0 0 42%;
+    min-width: 0;
+    min-height: 270px;
+    overflow: hidden;
+}
+
+.artist-list--flex-grid .artist-detail__image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.artist-list--flex-grid .artist-detail__text {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: clamp(1rem, 2vw, 1.8rem);
+}
+
+.artist-list--flex-grid .artist-detail__bio {
+    flex: 1;
+}
+
+@media (max-width: 720px) {
+    .artist-list--flex-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .artist-list--flex-grid .artist-detail {
+        flex-direction: column;
+    }
+
+    .artist-list--flex-grid .artist-detail__image {
+        flex: 0 0 auto;
+        min-height: 220px;
+    }
+
+    .artist-list--flex-grid .artist-detail__image img {
+        object-fit: contain;
+    }
+
+    .artist-list--flex-grid .artist-detail__text {
+        padding: 1.3rem;
     }
 }
